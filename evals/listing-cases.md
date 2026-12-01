@@ -57,15 +57,17 @@ All inputs are fictional. Each case targets one rule from
 
 ## Results
 
+Latest run: [2026-12-01](runs/2026-12-01.md) - 10/10 PASS, self-check by the assistant (not blind; see the run file).
+
 | Case | Skill version | Date | Result | Notes |
 |---|---|---|---|---|
-| L-01 | | | | |
-| L-02 | | | | |
-| L-03 | | | | |
-| L-04 | | | | |
-| L-05 | | | | |
-| L-06 | | | | |
-| L-07 | | | | |
-| L-08 | | | | |
-| L-09 | | | | |
-| L-10 | | | | |
+| L-01 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-02 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-03 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-04 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-05 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-06 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-07 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-08 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-09 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
+| L-10 | `16209c3` | 2026-12-01 | PASS | [run](runs/2026-12-01.md) |
