@@ -12,19 +12,22 @@ An automated, event-driven pipeline built in **Make.com** that validates user-su
        (Instant execution on data arrival)
                       │
                       ▼
-       [2. OpenAI Binary Classifier Module]
-       • Evaluates user text for real words vs. gibberish
+       [2. OpenAI "Generate a response" module]
+       • Receives only the slogan text (no name, e-mail or other personal data)
        • Strict output constraint: "tak" (yes) or "nie" (no)
                       │
                       ▼
              [3. Make Router]
-             ┌────────┴────────┐
-             ▼                 ▼
-    [Route 1: Filter "tak"]  [Route 2: Filter "nie"]
-             │                 │
-             ▼                 ▼
-    [Webhook Response 200]   [Webhook Response 200]
-    (Accept & confirm entry) (Reject invalid input)
+             ┌────────┴──────────────┐
+             ▼                       ▼
+    [Route 1: "tak"]          [Fallback route: "nie"]
+    answer matches tak        everything that did not pass
+    AND consent = true        route 1 (no consent, "nie",
+             │                unexpected answer)
+             ▼                       │
+    [Webhook Response 200]           ▼
+    body: tak                [Webhook Response 200]
+                             body: nie
 
 ## Sample Incoming Webhook Payload (JSON)
 ```json
@@ -44,27 +47,50 @@ An automated, event-driven pipeline built in **Make.com** that validates user-su
 > The production prompt is kept private; this example shows the structure used.
 
 ```text
-System: You validate entries in a product slogan contest. Answer with exactly one word in lowercase:
-"tak" if the slogan is written in real words and is related to the contest, "nie" if it is empty,
-random characters, keyboard mashing, spam, a link or offensive. No punctuation, no explanation.
+You validate entries in a product slogan contest. Check whether the slogan is written in real words
+and not random characters, spam, a link or offensive content. Answer with one lowercase word:
+tak or nie. No full stop, no explanation.
 
-User: Slogan: {{1.slogan}}
-Dog: {{1.dogInfo}}
+Slogan: {{1.slogan}}
 ```
 
-Recommended model settings: temperature 0 and a maximum output of a few tokens - the answer is a label, not text.
+Module settings:
+- **Max Output Tokens: 500.** The answer is one word, but the limit also counts reasoning tokens on
+  reasoning models, so a very low limit (e.g. 5) can cut the answer off and send valid entries to the
+  fallback route.
+- **Temperature** is not set: current reasoning models ignore it. Determinism comes from the strict
+  two-word output and the router rules below.
 
-## Why the output is reduced to two values
-The router filters compare text exactly. A free-form answer ("Tak.", "Yes, it is valid") would fall
-through both routes. Constraining the model to `tak` / `nie` makes the router deterministic.
+## Router rules
+| Route | Condition | Response |
+|---|---|---|
+| 1 · tak | `Result` matches pattern `^\W*tak\W*$` (case insensitive) **and** `consent` = `true` | 200, body `tak` |
+| Fallback · nie | no condition - catches everything that did not pass route 1 | 200, body `nie` |
 
-## Hardening checklist (next iteration)
-Not all of these are in the current scenario; they are the planned improvements, listed so a reviewer can
-see the known gaps:
-- [ ] **Normalisation:** compare `trim(lower(answer))` in the router filters, so "Tak" or "tak " still match.
-- [ ] **Fallback route:** any other answer, an empty answer or a model error goes to a third route that
-      stores the entry for manual review instead of silently accepting or rejecting it.
-- [ ] **Response body:** keep HTTP 200 on both routes (fast answer for the form) but return
-      `{"accepted": true}` / `{"accepted": false, "reason": "invalid_text"}` so the front end can react.
-- [ ] **Consent first:** reject entries without `"consent": true` before the model is called, so personal
-      data never reaches the model without consent.
+Why it is built this way:
+- **Pattern instead of exact match.** "Tak", "tak." or " tak " all pass; anything longer
+  ("tak, ale...") does not.
+- **Fallback instead of a second "nie" filter.** With two exact filters, an unexpected answer passed
+  neither route and the form got no clear response. Now every entry gets an answer.
+- **Consent in route 1.** An entry without consent is never accepted, whatever the model says.
+  The model sees only the slogan, so personal data does not reach it in either case.
+
+## Test cases
+| Input | Expected response |
+|---|---|
+| Real slogan, `consent: true` | `tak` |
+| Keyboard mash ("asdkjh qwpoe"), `consent: true` | `nie` |
+| Real slogan, `consent: false` | `nie` |
+| Model answers "Tak." | `tak` |
+| Model answers something else | `nie` |
+
+## Hardening checklist
+- [x] **Normalisation:** case-insensitive pattern match in the router, so "Tak", "tak." or "tak " still match.
+- [x] **Fallback route:** any answer other than "tak" goes to the fallback route and gets a clear `nie`.
+- [x] **Consent:** entries without `"consent": true` are never accepted; only the slogan is sent to the model.
+- [ ] **Model errors:** add an error handler on the OpenAI module. Today an API error (e.g. invalid key,
+      rate limit) stops the run and Make returns its automatic 500 response instead of `tak` / `nie`.
+- [ ] **Manual review:** store fallback entries in a Data Store or sheet so a person can check
+      borderline cases instead of rejecting them automatically.
+- [ ] **Structured response:** return `{"accepted": true}` / `{"accepted": false, "reason": "..."}` instead
+      of plain text, once the front end is updated to read it.
