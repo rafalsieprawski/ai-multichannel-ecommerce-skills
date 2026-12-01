@@ -57,8 +57,8 @@ flowchart TD
     class H human
     class AD,WD,CD out
     class IN input
-    style AI fill:#fafafa,stroke:#bbb
-    style OUT fill:#fafafa,stroke:#bbb
+    style AI fill:transparent,stroke:#999
+    style OUT fill:transparent,stroke:#999
 ```
 
 ## One product, adapted to several channels and tools
