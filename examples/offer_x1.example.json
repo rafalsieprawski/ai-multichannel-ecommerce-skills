@@ -1,0 +1,42 @@
+{
+  "_notes": "Sanitized example of an x1 draft offer (fictional brand and EAN). Helper fields starting with '_' are removed before validation and before any API call. The upload script always forces publication.status = INACTIVE. Parameter and category ids are illustrative - real ids come from the marketplace category API.",
+  "name": "VITAMIN D3 2000 IU + K2 MK-7 100 mcg Bones Immunity 120 capsules",
+  "productSet": [
+    {
+      "product": {
+        "name": "Example Brand Vitamin D3 2000 IU + K2 MK-7 100 mcg 120 capsules",
+        "category": {"id": "258832"},
+        "parameters": [
+          {"id": "225693", "values": ["5900000000000"], "_name": "EAN (GTIN) - fictional"},
+          {"id": "PARAM_BRAND", "values": ["Example Brand"]},
+          {"id": "PARAM_FORM", "valuesIds": ["ID_CAPSULES"]},
+          {"id": "PARAM_UNITS", "values": ["120"]}
+        ],
+        "images": ["https://example.com/packshot-x1.jpg"]
+      },
+      "quantity": {"value": 1},
+      "responsibleProducer": {"type": "ID", "id": "PRODUCER_ID_FROM_ACCOUNT_REGISTRY"},
+      "safetyInformation": {
+        "type": "TEXT",
+        "description": "Store out of reach of small children. Do not exceed the recommended daily dose. Food supplements must not be used as a substitute for a varied diet."
+      }
+    }
+  ],
+  "parameters": [
+    {"id": "11323", "valuesIds": ["11323_1"], "_name": "Condition: New"}
+  ],
+  "images": ["https://example.com/visual-x1-lifestyle.jpg", "https://example.com/visual-x1-ingredients.jpg"],
+  "description": {
+    "sections": [
+      {"items": [{"type": "TEXT", "content": "<h1>VITAMIN D3 + K2 | CHOLECALCIFEROL 2000 IU + MENAQUINONE-7 | 120 CAPSULES</h1><p>A two-vitamin formula for adults who want to support bones and immunity, especially in months with little sun.</p><ul><li>✔️ <b>Vitamin D3 2000 IU</b> – contributes to the normal function of the immune system and to the maintenance of normal bones.</li><li>✔️ <b>Vitamin K2 MK-7 100 µg</b> – contributes to the maintenance of normal bones.</li><li>✔️ <b>Vegan capsules</b> – plant-based capsule shell.</li></ul>"}]},
+      {"items": [{"type": "IMAGE", "url": "https://example.com/visual-x1-lifestyle.jpg"}]},
+      {"items": [{"type": "TEXT", "content": "<p><b>NUTRITION INFORMATION / 1 capsule (daily portion)</b></p><p>Vitamin D3 (cholecalciferol) – 50 µg / 2000 IU (1000% NRV*)</p><p>Vitamin K2 (menaquinone-7) – 100 µg (133% NRV*)</p><p>*NRV – nutrient reference value</p>"}]},
+      {"items": [{"type": "TEXT", "content": "<h2>WHO IS THIS SUPPLEMENT FOR?</h2><ul><li>✔️ Adults who spend most of the day indoors.</li><li>✔️ People who want a simple one-capsule daily routine.</li><li>✔️ People on a plant-based diet.</li></ul>"}]},
+      {"items": [{"type": "TEXT", "content": "<p><b>INFORMATION</b></p><p><b>PACKAGE:</b> 120 capsules</p><p><b>DIRECTIONS:</b> 1 capsule daily with a meal.</p><p>Food supplements must not be used as a substitute for a varied diet. Do not exceed the recommended daily dose. Store out of reach of small children.</p>"}]}
+    ]
+  },
+  "sellingMode": {"format": "BUY_NOW", "price": {"amount": "49.99", "currency": "PLN"}},
+  "stock": {"available": 10, "unit": "UNIT"},
+  "external": {"id": "EXAMPLE-D3K2-120"},
+  "language": "pl-PL"
+}

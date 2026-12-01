@@ -1,0 +1,7 @@
+{
+  "product": "Example Vitamin D3 + K2 (fictional label, daily portion = 1 capsule)",
+  "nutrients": [
+    {"name": "Vitamin D3 (cholecalciferol)", "amount": 50, "unit": "µg", "declared_nrv": 1000},
+    {"name": "Vitamin K2 (menaquinone-7)", "amount": 100, "unit": "µg", "declared_nrv": 133}
+  ]
+}

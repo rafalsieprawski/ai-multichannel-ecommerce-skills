@@ -1,0 +1,11 @@
+{
+  "product": "Example Vitamin C Immune Complex (fictional label with deliberate errors, daily portion = 1 tablet)",
+  "nutrients": [
+    {"name": "Vitamin C (L-ascorbic acid)", "amount": 1000, "unit": "mg", "declared_nrv": 1250},
+    {"name": "Zinc", "amount": 1, "unit": "mg", "declared_nrv": 10},
+    {"name": "Vitamin D3 (cholecalciferol)", "amount": 25, "unit": "µg", "declared_nrv": 50},
+    {"name": "Selenium", "amount": 55, "unit": "mg", "declared_nrv": 100},
+    {"name": "Vitamin B12", "amount": 2.5, "unit": "µg"},
+    {"name": "Rose hip extract", "amount": 100, "unit": "mg"}
+  ]
+}
